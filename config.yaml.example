@@ -1,0 +1,30 @@
+# Screaming Frog Data Management and Cleanup Script Configuration
+
+# Paths
+local_crawl_root_path: "D:/Screaming Frog/Weekly Crawls"  # Absolute path to local crawl directories
+nas_backup_root_path: "//internal_nas/docker/Screaming Frog/Weekly Crawls"  # Absolute path to NAS backup location
+
+# Files and directories
+html_source_dirname: "page_source"  # Directory containing HTML files in each crawl
+reports_to_save:  # List of standard reports to back up
+  - "issues_overview_report.csv"
+  - "sitemap.xml"
+  - "redirect_chains.csv"
+  - "all_links.csv"
+
+# Retention policies
+partial_cleanup_weeks: 6  # Age in weeks for partial cleanup (keep html_source and essential reports)
+full_cleanup_months: 3  # Age in months for full cleanup (delete everything)
+
+# Files to keep during partial cleanup (in addition to html_source_dirname)
+files_to_keep_partial_cleanup:
+  - "issues_overview_report.csv"
+
+# Database cleanup configuration (optional, for Database Storage mode)
+# Credentials are loaded from environment variables (see .env.example)
+db_cleanup_enabled: false  # Set to true if using Database Storage mode
+
+# Logging configuration
+log_directory: "logs"  # Directory for log files
+log_level: "INFO"  # Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+log_rotation_days: 30  # Number of days to keep log files
